@@ -548,7 +548,8 @@ public class FdnSetting extends PreferenceActivity
     public boolean onOptionsItemSelected(MenuItem item) {
         final int itemId = item.getItemId();
         if (itemId == android.R.id.home) {  // See ActionBar#setDisplayHomeAsUpEnabled()
-            CallFeaturesSetting.goUpToTopLevelSetting(this);
+            //CallFeaturesSetting.goUpToTopLevelSetting(this);
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
