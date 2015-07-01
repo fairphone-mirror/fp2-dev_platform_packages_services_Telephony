@@ -43,6 +43,8 @@ import android.widget.TabHost;
 import android.widget.TabHost.TabSpec;
 import android.app.TabActivity;
 import android.app.ActionBar;
+import android.view.View;
+import android.view.ViewGroup;
 
 import java.util.List;
 
@@ -65,6 +67,24 @@ public class SelectSubscription extends  TabActivity {
         super.onPause();
     }
 
+    private static boolean hasCard(int index) {
+        return TelephonyManager.getDefault().hasIccCard(index);
+    }
+
+    private static void setEnabled(View view, boolean enabled) {
+        if (view == null) {
+            return;
+        }
+        view.setEnabled(enabled);
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            int count = group.getChildCount();
+            for (int i = 0; i < count; i++) {
+                setEnabled(group.getChildAt(i), enabled);
+            }
+        }
+    }
+
     /*
      * Activity class methods
      */
@@ -85,6 +105,7 @@ public class SelectSubscription extends  TabActivity {
 
         SubscriptionManager subscriptionManager =
                        SubscriptionManager.from(super.getApplicationContext());
+        int tabIndex = -1;
         for (int i = 0; i < numPhones; i++) {
             SubscriptionInfo sir =
                     subscriptionManager.getActiveSubscriptionInfoForSimSlotIndex(i);
@@ -106,7 +127,17 @@ public class SelectSubscription extends  TabActivity {
 
             subscriptionPref.setContent(intent);
             tabHost.addTab(subscriptionPref);
+            if (!hasCard(i)) {
+                tabHost.setCurrentTab(i);
+                tabHost.getCurrentTabView().setEnabled(false);
+                setEnabled(tabHost.getCurrentView(), false);
+            } else {
+                if (tabIndex < 0) {
+                    tabIndex = i;
+                }
+            }
         }
+        tabHost.setCurrentTab(tabIndex < 0 ? 0 : tabIndex);
 
         ActionBar actionBar = getActionBar();
         if (actionBar != null) {
