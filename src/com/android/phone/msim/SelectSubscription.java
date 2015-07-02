@@ -45,6 +45,8 @@ import android.app.TabActivity;
 import android.app.ActionBar;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+import android.graphics.Color;
 
 import java.util.List;
 
@@ -76,7 +78,14 @@ public class SelectSubscription extends  TabActivity {
             return;
         }
         view.setEnabled(enabled);
-        if (view instanceof ViewGroup) {
+        if (view instanceof TextView) {
+            TextView text = (TextView) view;
+            if (enabled) {
+                text.setTextColor(Color.BLACK);
+            } else {
+                text.setTextColor(Color.GRAY);
+            }
+        } else if (view instanceof ViewGroup) {
             ViewGroup group = (ViewGroup) view;
             int count = group.getChildCount();
             for (int i = 0; i < count; i++) {
@@ -129,7 +138,7 @@ public class SelectSubscription extends  TabActivity {
             tabHost.addTab(subscriptionPref);
             if (!hasCard(i)) {
                 tabHost.setCurrentTab(i);
-                tabHost.getCurrentTabView().setEnabled(false);
+                setEnabled(tabHost.getCurrentTabView(), false);
                 setEnabled(tabHost.getCurrentView(), false);
             } else {
                 if (tabIndex < 0) {
