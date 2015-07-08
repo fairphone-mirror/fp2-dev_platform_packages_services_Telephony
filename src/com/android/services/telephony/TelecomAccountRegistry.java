@@ -299,7 +299,11 @@ final class TelecomAccountRegistry {
             int subscriptionId = phone.getSubId();
             Log.d(this, "Phone with subscription id %d", subscriptionId);
             if (subscriptionId >= 0) {
-                mAccounts.add(new AccountEntry(phone, false /* emergency */, false /* isDummy */));
+                int slotId = SubscriptionManager.getSlotId(subscriptionId);
+                int simstate = TelephonyManager.getDefault().getSimState(slotId);
+                if (TelephonyManager.SIM_STATE_ABSENT != simstate){
+                    mAccounts.add(new AccountEntry(phone, false /* emergency */, false /* isDummy */));
+                }
             }
         }
 
