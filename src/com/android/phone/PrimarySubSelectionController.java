@@ -76,6 +76,8 @@ import com.android.internal.telephony.uicc.IccCardApplicationStatus.AppType;
 import com.android.internal.telephony.uicc.IccCardStatus.CardState;
 import com.android.internal.telephony.uicc.UiccCard;
 import com.android.internal.telephony.uicc.UiccCardApplication;
+import android.util.Log;
+
 
 public class PrimarySubSelectionController extends Handler implements OnClickListener,
         OnDismissListener {
@@ -158,11 +160,12 @@ public class PrimarySubSelectionController extends Handler implements OnClickLis
 
                     logd("ACTION_SIM_STATE_CHANGED mRestoreDdsToPrimarySub: "
                             + mRestoreDdsToPrimarySub);
-                    if (mRestoreDdsToPrimarySub) {
+                        if (mRestoreDdsToPrimarySub) {
                         if (slot == primarySlot) {
                             logd("restore dds to primary card");
-                            SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
-                                    .getSubId(slot)[0]);
+                            /*SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
+                                    .getSubId(slot)[0]);*/ 
+                            SubscriptionController.getInstance().setDefaultDataSubId(slot + 1);
                             mRestoreDdsToPrimarySub = false;
                         }
                     }
@@ -379,7 +382,7 @@ public class PrimarySubSelectionController extends Handler implements OnClickLis
             if (mIccLoaded[primarySlot]
                     && currentDds != primarySlot) {
                 SubscriptionController.getInstance()
-                        .setDefaultDataSubId(SubscriptionManager.getSubId(primarySlot)[0]);
+                        .setDefaultDataSubId(primarySlot+1);
                 mRestoreDdsToPrimarySub = false;
             } else {
                 mRestoreDdsToPrimarySub = true;
