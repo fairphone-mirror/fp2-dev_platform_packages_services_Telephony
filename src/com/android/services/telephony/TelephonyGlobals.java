@@ -133,8 +133,6 @@ public class TelephonyGlobals {
                                     && mSsNotification[phoneId].history.length > 0) ?
                                     " History: " + Arrays.toString
                                             (mSsNotification[phoneId].history) : "";
-                            Toast.makeText(TelephonyGlobals.getApplicationContext(),
-                                    mDisplayName + history, Toast.LENGTH_LONG).show();
                         }
                     } else {
                         Log.v(LOG_TAG,
