@@ -1703,6 +1703,10 @@ public class CallFeaturesSetting extends PreferenceActivity
         mVMProviderSettingsForced = false;
 
         PreferenceScreen selectSub = (PreferenceScreen) findPreference(BUTTON_SELECT_SUB_KEY);
+        if (hasNumSimCard() < 1) {
+            prefSet.removePreference(selectSub);
+
+        }
         if (selectSub != null) {
             Intent intent = selectSub.getIntent();
             intent.putExtra(SelectSubscription.PACKAGE, "com.android.phone");
@@ -2129,5 +2133,22 @@ public class CallFeaturesSetting extends PreferenceActivity
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         activity.startActivity(intent);
         activity.finish();
+    }
+
+    // Add the function Which can count the num of IccCard.
+    private int hasNumSimCard() {
+        TelephonyManager tm =
+                (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
+        if (tm != null) {
+            int phoneCount = tm.getPhoneCount();
+            int mRealNumSimCard = 0;
+            for (int i = 0; i < phoneCount; i++) {
+                if (tm.hasIccCard(i)) {
+                    mRealNumSimCard++;
+                }
+            }
+            return mRealNumSimCard;
+        }
+        return -1;
     }
 }
