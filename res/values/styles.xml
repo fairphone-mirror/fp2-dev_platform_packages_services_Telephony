@@ -175,6 +175,11 @@
         <item name="android:textColorSecondary">@color/setting_secondary_color</item>
     </style>
 
+    <style name="MobileNetworkSettingsLight" parent="@android:style/Theme.Material.Settings">
+        <!-- Redefine the ActionBar style for contentInsetStart -->
+        <item name="preferenceBackgroundColor">@drawable/preference_background</item>
+    </style>
+
     <style name="DialerSettingsLight" parent="SettingsLight">
         <item name="android:colorAccent">@color/dialer_theme_color</item>
         <item name="android:dialogTheme">@style/DialerAlertDialogTheme</item>
