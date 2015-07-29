@@ -102,13 +102,20 @@ public class SelectSubscription extends  TabActivity {
         super.onCreate(icicle);
         if (DBG) log("Creating activity");
 
-        setContentView(R.layout.multi_sim_setting);
-
-        TabHost tabHost = getTabHost();
-
         Intent intent =  getIntent();
         String pkg = intent.getStringExtra(PACKAGE);
         String targetClass = intent.getStringExtra(TARGET_CLASS);
+        if (targetClass.equals("com.android.phone.MSimMobileNetworkSubSettings")){
+           setTheme(R.style.MobileNetworkSettingsLight);
+           setTitle(getString(R.string.network_settings_sel_sub));
+        } else{
+           setTheme(R.style.SettingsLight);
+           setTitle(getString(R.string.callind_multi_sim));
+        }
+
+        setContentView(R.layout.multi_sim_setting);
+        TabHost tabHost = getTabHost();
+
 
         int numPhones = TelephonyManager.getDefault().getPhoneCount();
 

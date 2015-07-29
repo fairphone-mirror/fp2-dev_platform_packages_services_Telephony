@@ -608,7 +608,7 @@
 
     <string name="gsm_umts_options">GSM/UMTS Options</string>
     <string name="cdma_options">CDMA Options</string>
-    <string name="network_settings_sel_sub">SUBS Settings</string>
+    <string name="network_settings_sel_sub">Cellular network settings</string>
     <string name="summary_manage_subscriptions">Manage Network settings of each subscriptions</string>
 
     <!-- Screen option on the mobile network settings to go into data usage settings -->
