@@ -163,9 +163,9 @@ public class PrimarySubSelectionController extends Handler implements OnClickLis
                         if (mRestoreDdsToPrimarySub) {
                         if (slot == primarySlot) {
                             logd("restore dds to primary card");
-                            /*SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
-                                    .getSubId(slot)[0]);*/ 
-                            SubscriptionController.getInstance().setDefaultDataSubId(slot + 1);
+                            SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
+                                    .getSubId(slot)[0]);
+                            //SubscriptionController.getInstance().setDefaultDataSubId(slot + 1);
                             mRestoreDdsToPrimarySub = false;
                         }
                     }
@@ -381,8 +381,10 @@ public class PrimarySubSelectionController extends Handler implements OnClickLis
                     + "] =" + mIccLoaded[primarySlot]);
             if (mIccLoaded[primarySlot]
                     && currentDds != primarySlot) {
-                SubscriptionController.getInstance()
-                        .setDefaultDataSubId(primarySlot+1);
+                //SubscriptionController.getInstance()
+                        //.setDefaultDataSubId(primarySlot+1);
+                   SubscriptionController.getInstance()
+                     .setDefaultDataSubId(SubscriptionManager.getSubId(primarySlot)[0]);
                 mRestoreDdsToPrimarySub = false;
             } else {
                 mRestoreDdsToPrimarySub = true;

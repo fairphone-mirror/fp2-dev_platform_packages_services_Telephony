@@ -171,9 +171,9 @@ public class PrimarySubSetting extends Activity implements View.OnClickListener 
                             // icc loaded done.
                             android.util.Log.d(TAG,
                                   " Set dds to primary sub, if failed, restore dds once icc loaded");	
-                            /*SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
-                                    .getSubId(targetSub)[0]);*/
-                            SubscriptionController.getInstance().setDefaultDataSubId(targetSub+1);
+                            SubscriptionController.getInstance().setDefaultDataSubId(SubscriptionManager
+                                    .getSubId(targetSub)[0]);
+                            //SubscriptionController.getInstance().setDefaultDataSubId(targetSub+1);
                             mPrimarySubSelectionController.setRestoreDdsToPrimarySub(true);
                         } else {
                             int ddsSub = SubscriptionManager.getDefaultDataSubId();
