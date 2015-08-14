@@ -454,9 +454,9 @@
     <string name="preferred_network_mode_summary">Change the network operating mode</string>
     <string name="preferred_network_mode_dialogtitle">Preferred network type</string>
     <!-- Mobile network settings, summary for preferred network mode WCDMA preferred[CHAR LIMIT=100] -->
-    <string name="preferred_network_mode_wcdma_perf_summary">Preferred network mode: WCDMA preferred</string>
+    <string name="preferred_network_mode_wcdma_perf_summary">Preferred network mode: 3G(preferred)/2G</string>
     <!-- Mobile network settings, summary for preferred network mode GSM [CHAR LIMIT=100] -->
-    <string name="preferred_network_mode_gsm_only_summary">Preferred network mode: GSM only</string>
+    <string name="preferred_network_mode_gsm_only_summary">Preferred network mode: 2G only</string>
     <!-- Mobile network settings, summary for preferred network mode WCDMA only [CHAR LIMIT=100] -->
     <string name="preferred_network_mode_wcdma_only_summary">Preferred network mode: WCDMA only</string>
     <!-- Mobile network settings, summary for preferred network mode GSM / UMTS [CHAR LIMIT=100] -->
@@ -474,7 +474,7 @@
     <!-- Mobile network settings, summary for preferred network mode LTE [CHAR LIMIT=100] -->
     <string name="preferred_network_mode_lte_summary">Preferred network mode: LTE </string>
     <!-- Mobile network settings, summary for preferred network mode GSM/WCDMA/LTE [CHAR LIMIT=100] -->
-    <string name="preferred_network_mode_lte_gsm_wcdma_summary">Preferred network mode: GSM/WCDMA/LTE</string>
+    <string name="preferred_network_mode_lte_gsm_wcdma_summary">Preferred network mode: 4G(preferred)/3G/2G</string>
     <!-- Mobile network settings, summary for preferred network mode CDMA+LTE/EVDO[CHAR LIMIT=100] -->
     <string name="preferred_network_mode_lte_cdma_evdo_summary">Preferred network mode: CDMA+LTE/EVDO</string>
     <!-- Mobile network settings, summary for preferred network mode Global[CHAR LIMIT=100] -->
@@ -746,9 +746,9 @@
     <string name="multi_category_disable">Multi-category disabled</string>
 
     <string name="network_lte">LTE (recommended)</string>
-    <string name="network_4G">4G (recommended)</string>
-    <string name="network_3G" translatable="false">3G</string>
-    <string name="network_2G" translatable="false">2G</string>
+    <string name="network_4G">4G(preferred)/3G/2G</string>
+    <string name="network_3G" translatable="false">3G(preferred)/2G</string>
+    <string name="network_2G" translatable="false">2G only</string>
     <string name="network_1x" translatable="false">1x</string>
     <string name="network_global">Global</string>
 
