@@ -266,6 +266,15 @@ public class MSimMobileNetworkSubSettings extends PreferenceActivity
                     MyHandler.MESSAGE_GET_PREFERRED_NETWORK_TYPE));
         }
         if (mGsmUmtsOptions != null) mGsmUmtsOptions.enableScreen();
+        if (hasNumIccCard() > 1){
+            int AnotherPhoneNetworkMode = getAnotherPhonePreferredNetworkMode();
+            if(AnotherPhoneNetworkMode ==Phone.NT_MODE_LTE_GSM_WCDMA
+            ||AnotherPhoneNetworkMode == Phone.NT_MODE_WCDMA_PREF){
+                mButtonPreferredNetworkMode.setEnabled(false);
+            }else{
+                mButtonPreferredNetworkMode.setEnabled(true);
+            }
+        }
     }
 
     @Override
@@ -323,7 +332,25 @@ public class MSimMobileNetworkSubSettings extends PreferenceActivity
         }
         return nwMode;
     }
-
+    private int getAnotherPhonePreferredNetworkMode() {
+        int nwMode;
+        int mAnotherPhoneId;
+        if(mPhone.getPhoneId() == 0){
+            mAnotherPhoneId = 1;
+        }else{
+            mAnotherPhoneId = 0;
+        }
+        try {
+            nwMode = android.telephony.TelephonyManager.getIntAtIndex(
+            mPhone.getContext().getContentResolver(),
+            android.provider.Settings.Global.PREFERRED_NETWORK_MODE,
+            mAnotherPhoneId);
+        } catch (SettingNotFoundException snfe) {
+            log("getPreferredNetworkMode: Could not find PREFERRED_NETWORK_MODE!!!");
+            nwMode = preferredNetworkMode;
+        }
+        return nwMode;
+    }
     private void setPreferredNetworkMode(int nwMode) {
         android.telephony.TelephonyManager.putIntAtIndex(
                     mPhone.getContext().getContentResolver(),
@@ -620,5 +647,15 @@ public class MSimMobileNetworkSubSettings extends PreferenceActivity
         editor.apply();
         log("updating network type : " + preNetworkType + " for phoneId : " + mPhone.getPhoneId() +
             " in shared preference" + " context is : " + mPhone.getContext());
+    }
+    private int  hasNumIccCard() {
+        int phoneCount = android.telephony.TelephonyManager.getDefault().getPhoneCount();
+        int mRealNumSimCard = 0;
+        for (int i = 0; i < phoneCount; i++) {
+            if (android.telephony.TelephonyManager.getDefault().hasIccCard(i)) {
+                mRealNumSimCard ++;
+            }
+        }
+        return mRealNumSimCard;
     }
 }
