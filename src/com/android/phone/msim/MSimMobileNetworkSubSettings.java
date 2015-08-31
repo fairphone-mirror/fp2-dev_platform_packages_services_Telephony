@@ -266,15 +266,16 @@ public class MSimMobileNetworkSubSettings extends PreferenceActivity
                     MyHandler.MESSAGE_GET_PREFERRED_NETWORK_TYPE));
         }
         if (mGsmUmtsOptions != null) mGsmUmtsOptions.enableScreen();
-        if (hasNumIccCard() > 1){
+        /*if (hasNumIccCard() > 1){
             int AnotherPhoneNetworkMode = getAnotherPhonePreferredNetworkMode();
-            if(AnotherPhoneNetworkMode ==Phone.NT_MODE_LTE_GSM_WCDMA
-            ||AnotherPhoneNetworkMode == Phone.NT_MODE_WCDMA_PREF){
+            if((AnotherPhoneNetworkMode ==Phone.NT_MODE_LTE_GSM_WCDMA
+            ||AnotherPhoneNetworkMode == Phone.NT_MODE_WCDMA_PREF)
+            && (getPreferredNetworkMode() == Phone.NT_MODE_GSM_ONLY) ){
                 mButtonPreferredNetworkMode.setEnabled(false);
             }else{
                 mButtonPreferredNetworkMode.setEnabled(true);
             }
-        }
+        }*/
     }
 
     @Override
@@ -442,6 +443,16 @@ public class MSimMobileNetworkSubSettings extends PreferenceActivity
                     UpdatePreferredNetworkModeSummary(modemNetworkMode);
                     // changes the mButtonPreferredNetworkMode accordingly to modemNetworkMode
                     mButtonPreferredNetworkMode.setValue(Integer.toString(modemNetworkMode));
+                    if (hasNumIccCard() > 1){
+                        int AnotherPhoneNetworkMode = getAnotherPhonePreferredNetworkMode();
+                        if((AnotherPhoneNetworkMode ==Phone.NT_MODE_LTE_GSM_WCDMA
+                            ||AnotherPhoneNetworkMode == Phone.NT_MODE_WCDMA_PREF)
+                            && (getPreferredNetworkMode() == Phone.NT_MODE_GSM_ONLY) ){
+                            mButtonPreferredNetworkMode.setEnabled(false);
+                        }else{
+                            mButtonPreferredNetworkMode.setEnabled(true);
+                        }
+                    }
                 } else {
                     if (DBG) log("handleGetPreferredNetworkTypeResponse: else: reset to default");
                     resetNetworkModeToDefault();
