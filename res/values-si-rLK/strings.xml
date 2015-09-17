@@ -142,8 +142,6 @@
     <string name="preferred_network_mode_title" msgid="2336624679902659306">"ප්‍රියකරන ජාල වර්ගය"</string>
     <string name="preferred_network_mode_summary" msgid="1434820673166126609">"ජාල මෙහෙයුම් ආකාරය වෙනස් කරන්න"</string>
     <string name="preferred_network_mode_dialogtitle" msgid="4048082093347807230">"ප්‍රියකරන ජාල වර්ගය"</string>
-    <string name="preferred_network_mode_wcdma_perf_summary" msgid="8521677230113533809">"ප්‍රිය ජාල ආකාරය: WCDMA කැමතියි"</string>
-    <string name="preferred_network_mode_gsm_only_summary" msgid="3352445413437453511">"ප්‍රිය ජාල ආකාරය: GSM පමණි"</string>
     <string name="preferred_network_mode_wcdma_only_summary" msgid="2836897236221063413">"ප්‍රිය ජාල ආකාරය: WCDMA පමණි"</string>
     <string name="preferred_network_mode_gsm_wcdma_summary" msgid="3161255745326408587">"ප්‍රියකරන ජාල ආකාරය: GSM / WCDMA"</string>
     <string name="preferred_network_mode_cdma_summary" msgid="3175690187294334241">"ප්‍රිය ජාල ආකාරය: CDMA"</string>
@@ -152,7 +150,6 @@
     <string name="preferred_network_mode_evdo_only_summary" msgid="8472220691721269155">"ප්‍රියකරන ජාල ආකාරය: EvDo පමණි"</string>
     <string name="preferred_network_mode_cdma_evdo_gsm_wcdma_summary" msgid="4726682079415227330">"ප්‍රිය ජාල ආකාරය: CDMA/EvDo/GSM/WCDMA"</string>
     <string name="preferred_network_mode_lte_summary" msgid="574752287596469136">"ප්‍රිය ජාල ආකාරය: LTE"</string>
-    <string name="preferred_network_mode_lte_gsm_wcdma_summary" msgid="8455358514068283935">"ප්‍රිය ජාල ආකාරය: GSM/WCDMA/LTE"</string>
     <string name="preferred_network_mode_lte_cdma_evdo_summary" msgid="228702246343742853">"ප්‍රිය ජාල ආකාරය: CDMA+LTE/EVDO"</string>
     <string name="preferred_network_mode_global_summary" msgid="1633134285545730364">"ප්‍රිය ජාල ආකාරය: ගෝලීය"</string>
     <string name="preferred_network_mode_lte_wcdma_summary" msgid="9180775701594742750">"ප්‍රිය ජාල ආකාරය: LTE / WCDMA"</string>
@@ -279,7 +276,6 @@
     <string name="multi_category_enable" msgid="1179299804641721768">"බහු-ප්‍රවර්ග සබලයි"</string>
     <string name="multi_category_disable" msgid="880104702904139505">"බහු-ප්‍රවර්ග අබලයි"</string>
     <string name="network_lte" msgid="7702681952521375754">"LTE (නිර්දෙශිත)"</string>
-    <string name="network_4G" msgid="2723512640529983138">"4G (නිර්දෙශිත)"</string>
     <string name="network_global" msgid="1323190488685355309">"ගෝලීය"</string>
     <string name="cdma_system_select_title" msgid="5757657769327732833">"පද්ධතිය තේරුම"</string>
     <string name="cdma_system_select_summary" msgid="60460043745797517">"CDMA රෝමින් ආකාරය වෙනස් කරන්න"</string>

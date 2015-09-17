@@ -142,8 +142,6 @@
     <string name="preferred_network_mode_title" msgid="2336624679902659306">"Sare mota hobetsia"</string>
     <string name="preferred_network_mode_summary" msgid="1434820673166126609">"Aldatu sarearen funtzionamendu modua"</string>
     <string name="preferred_network_mode_dialogtitle" msgid="4048082093347807230">"Sare mota hobetsia"</string>
-    <string name="preferred_network_mode_wcdma_perf_summary" msgid="8521677230113533809">"Sare modu hobetsia: WCDMA nahiago"</string>
-    <string name="preferred_network_mode_gsm_only_summary" msgid="3352445413437453511">"Sare modu hobetsia: GSM soilik"</string>
     <string name="preferred_network_mode_wcdma_only_summary" msgid="2836897236221063413">"Sare modu hobetsia: WCDMA soilik"</string>
     <string name="preferred_network_mode_gsm_wcdma_summary" msgid="3161255745326408587">"Sare modu hobetsia: GSM/WCDMA"</string>
     <string name="preferred_network_mode_cdma_summary" msgid="3175690187294334241">"Sare modu hobetsia: CDMA"</string>
@@ -152,7 +150,6 @@
     <string name="preferred_network_mode_evdo_only_summary" msgid="8472220691721269155">"Sare modu hobetsia: EvDo soilik"</string>
     <string name="preferred_network_mode_cdma_evdo_gsm_wcdma_summary" msgid="4726682079415227330">"Sare modu hobetsia: CDMA/EvDo/GSM/WCDMA"</string>
     <string name="preferred_network_mode_lte_summary" msgid="574752287596469136">"Sare modu hobetsia: LTE"</string>
-    <string name="preferred_network_mode_lte_gsm_wcdma_summary" msgid="8455358514068283935">"Sare modu hobetsia: GSM / WCDMA / LTE"</string>
     <string name="preferred_network_mode_lte_cdma_evdo_summary" msgid="228702246343742853">"Sare modu hobetsia: CDMA + LTE / EVDO"</string>
     <string name="preferred_network_mode_global_summary" msgid="1633134285545730364">"Sare modu hobetsia: orokorra"</string>
     <string name="preferred_network_mode_lte_wcdma_summary" msgid="9180775701594742750">"Sare modu hobetsia: LTE/WCDMA"</string>
@@ -285,7 +282,6 @@
     <string name="multi_category_enable" msgid="1179299804641721768">"Askotariko kategoriak gaituta"</string>
     <string name="multi_category_disable" msgid="880104702904139505">"Askotariko kategoriak desgaituta"</string>
     <string name="network_lte" msgid="7702681952521375754">"LTE (gomendatua)"</string>
-    <string name="network_4G" msgid="2723512640529983138">"4G (gomendatua)"</string>
     <string name="network_global" msgid="1323190488685355309">"Orokorra"</string>
     <string name="cdma_system_select_title" msgid="5757657769327732833">"Sistemaren hautapena"</string>
     <string name="cdma_system_select_summary" msgid="60460043745797517">"Aldatu CDMA ibiltaritza modua"</string>
