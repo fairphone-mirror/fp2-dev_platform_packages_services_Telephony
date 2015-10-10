@@ -1459,10 +1459,10 @@ public class MSimCallFeaturesSubSetting extends PreferenceActivity
 
         mSubscriptionPrefFDN  = (PreferenceScreen) findPreference(BUTTON_FDN_KEY);
         mSubscriptionPrefGSM  = (PreferenceScreen) findPreference(BUTTON_GSM_UMTS_OPTIONS);
-        mSubscriptionPrefCDMA = (PreferenceScreen) findPreference(BUTTON_CDMA_OPTIONS);
+        //mSubscriptionPrefCDMA = (PreferenceScreen) findPreference(BUTTON_CDMA_OPTIONS);
         mSubscriptionPrefFDN.getIntent().putExtra(SUBSCRIPTION_KEY, mSubId);
         mSubscriptionPrefGSM.getIntent().putExtra(SUBSCRIPTION_KEY, mSubId);
-        mSubscriptionPrefCDMA.getIntent().putExtra(SUBSCRIPTION_KEY, mSubId);
+        //mSubscriptionPrefCDMA.getIntent().putExtra(SUBSCRIPTION_KEY, mSubId);
 
         log("settings onCreate subscription =" + mSubId);
         mPhone = PhoneUtils.getPhoneFromSubId(mSubId);
@@ -1496,10 +1496,10 @@ public class MSimCallFeaturesSubSetting extends PreferenceActivity
         }
 
         if (!getResources().getBoolean(R.bool.world_phone)) {
-            Preference options = prefSet.findPreference(BUTTON_CDMA_OPTIONS);
+            /*Preference options = prefSet.findPreference(BUTTON_CDMA_OPTIONS);
             if (options != null)
-                prefSet.removePreference(options);
-            options = prefSet.findPreference(BUTTON_GSM_UMTS_OPTIONS);
+                prefSet.removePreference(options);*/
+            Preference options = prefSet.findPreference(BUTTON_GSM_UMTS_OPTIONS);
             if (options != null)
                 prefSet.removePreference(options);
 
