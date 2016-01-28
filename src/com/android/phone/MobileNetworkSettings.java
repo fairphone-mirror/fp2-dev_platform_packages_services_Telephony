@@ -82,7 +82,7 @@ public class MobileNetworkSettings extends PreferenceActivity
     private static final String BUTTON_CDMA_LTE_DATA_SERVICE_KEY = "cdma_lte_data_service_key";
     private static final String BUTTON_UPLMN_KEY = "button_uplmn_key";
     private static final String BUTTON_ENABLED_NETWORKS_KEY = "enabled_networks_key";
-    private static final String BUTTON_4G_LTE_KEY = "enhanced_4g_lte";
+    //private static final String BUTTON_4G_LTE_KEY = "enhanced_4g_lte";
     private static final String BUTTON_CELL_BROADCAST_SETTINGS = "cell_broadcast_settings";
 
     static final int preferredNetworkMode = Phone.PREFERRED_NT_MODE;
@@ -124,10 +124,10 @@ public class MobileNetworkSettings extends PreferenceActivity
         @Override
         public void onCallStateChanged(int state, String incomingNumber) {
             if (DBG) log("PhoneStateListener.onCallStateChanged: state=" + state);
-            Preference pref = getPreferenceScreen().findPreference(BUTTON_4G_LTE_KEY);
+            /*Preference pref = getPreferenceScreen().findPreference(BUTTON_4G_LTE_KEY);
             if (pref != null) {
                 pref.setEnabled(state == TelephonyManager.CALL_STATE_IDLE);
-            }
+            }*/
         }
     };
 
@@ -157,9 +157,10 @@ public class MobileNetworkSettings extends PreferenceActivity
     @Override
     public boolean onPreferenceTreeClick(PreferenceScreen preferenceScreen, Preference preference) {
         /** TODO: Refactor and get rid of the if's using subclasses */
-        if (preference.getKey().equals(BUTTON_4G_LTE_KEY)) {
+        /*if (preference.getKey().equals(BUTTON_4G_LTE_KEY)) {
             return true;
-        } else if (mGsmUmtsOptions != null &&
+        } else*/
+        if (mGsmUmtsOptions != null &&
                 mGsmUmtsOptions.preferenceTreeClick(preference) == true) {
             return true;
         } else if (mCdmaOptions != null &&
@@ -247,11 +248,11 @@ public class MobileNetworkSettings extends PreferenceActivity
 
         addPreferencesFromResource(R.xml.network_setting);
 
-        mButton4glte = (SwitchPreference)findPreference(BUTTON_4G_LTE_KEY);
+        /*mButton4glte = (SwitchPreference)findPreference(BUTTON_4G_LTE_KEY);
 
         mButton4glte.setOnPreferenceChangeListener(this);
         mButton4glte.setChecked(ImsManager.isEnhanced4gLteModeSettingEnabledByUser(this));
-
+*/
         try {
             Context con = createPackageContext("com.android.systemui", 0);
             int id = con.getResources().getIdentifier("config_show4GForLTE",
@@ -378,10 +379,10 @@ public class MobileNetworkSettings extends PreferenceActivity
         // Enable enhanced 4G LTE mode settings depending on whether exists on platform
         if (!(ImsManager.isVolteEnabledByPlatform(this)
                 && ImsManager.isVolteProvisionedOnDevice(this))) {
-            Preference pref = prefSet.findPreference(BUTTON_4G_LTE_KEY);
+            /*Preference pref = prefSet.findPreference(BUTTON_4G_LTE_KEY);
             if (pref != null) {
                 prefSet.removePreference(pref);
-            }
+            }*/
         }
 
         ActionBar actionBar = getActionBar();
@@ -541,7 +542,7 @@ public class MobileNetworkSettings extends PreferenceActivity
                 mPhone.setPreferredNetworkType(modemNetworkMode, mHandler
                         .obtainMessage(MyHandler.MESSAGE_SET_PREFERRED_NETWORK_TYPE));
             }
-        } else if (preference == mButton4glte) {
+        } /*else if (preference == mButton4glte) {
             SwitchPreference ltePref = (SwitchPreference)preference;
             ltePref.setChecked(!ltePref.isChecked());
             setIMS(ltePref.isChecked());
@@ -556,7 +557,7 @@ public class MobileNetworkSettings extends PreferenceActivity
                     // do nothing
                 }
             }
-        } else if (preference == mButtonDataRoam) {
+        } */else if (preference == mButtonDataRoam) {
             if (DBG) log("onPreferenceTreeClick: preference == mButtonDataRoam.");
 
             //normally called on the toggle click
