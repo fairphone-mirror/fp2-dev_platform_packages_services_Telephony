@@ -36,11 +36,11 @@ import static android.provider.SearchIndexablesContract.NON_INDEXABLES_KEYS_COLU
 public class PhoneSearchIndexablesProvider extends SearchIndexablesProvider {
     private static final String TAG = "PhoneSearchIndexablesProvider";
 
-    private static SearchIndexableResource[] INDEXABLE_RES = new SearchIndexableResource[] {
-            new SearchIndexableResource(1, R.xml.network_setting,
+    private static SearchIndexableResource[] INDEXABLE_RES = new SearchIndexableResource[] {};
+          /*  new SearchIndexableResource(1, R.xml.network_setting,
                     MobileNetworkSettings.class.getName(),
                     R.mipmap.ic_launcher_phone),
-    };
+    };*/
 
     @Override
     public boolean onCreate() {

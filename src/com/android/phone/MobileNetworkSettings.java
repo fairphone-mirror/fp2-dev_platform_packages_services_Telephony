@@ -308,7 +308,7 @@ public class MobileNetworkSettings extends PreferenceActivity
                     getContentResolver(),android.provider.Settings.Global.PREFERRED_NETWORK_MODE,
                     preferredNetworkMode);
             mButtonPreferredNetworkMode.setValue(Integer.toString(settingsNetworkMode));
-            mCdmaOptions = new CdmaOptions(this, prefSet, mPhone);
+            //mCdmaOptions = new CdmaOptions(this, prefSet, mPhone);
             mGsmUmtsOptions = new GsmUmtsOptions(this, prefSet, mPhone.getSubId());
         } else {
             prefSet.removePreference(mButtonPreferredNetworkMode);
@@ -322,7 +322,7 @@ public class MobileNetworkSettings extends PreferenceActivity
                     mButtonEnabledNetworks.setEntryValues(
                             R.array.enabled_networks_cdma_values);
                 }
-                mCdmaOptions = new CdmaOptions(this, prefSet, mPhone);
+                //mCdmaOptions = new CdmaOptions(this, prefSet, mPhone);
             } else if (phoneType == PhoneConstants.PHONE_TYPE_GSM) {
                 if (!getResources().getBoolean(R.bool.config_prefer_2g)
                         && !getResources().getBoolean(R.bool.config_enabled_lte)) {
@@ -903,7 +903,7 @@ public class MobileNetworkSettings extends PreferenceActivity
                 data.getBooleanExtra(EmergencyCallbackModeExitDialog.EXTRA_EXIT_ECM_RESULT, false);
             if (isChoiceYes) {
                 // If the phone exits from ECM mode, show the CDMA Options
-                mCdmaOptions.showDialog(mClickedPreference);
+                //mCdmaOptions.showDialog(mClickedPreference);
             } else {
                 // do nothing
             }
