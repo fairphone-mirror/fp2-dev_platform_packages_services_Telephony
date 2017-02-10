@@ -127,6 +127,8 @@ public class MobileNetworkSettings extends PreferenceActivity
     private MyHandler mHandler;
     private boolean mOkClicked;
 
+    private TelephonyManager mTelephonyManager;
+
     // We assume the the value returned by mTabHost.getCurrentTab() == slotId
     private TabHost mTabHost;
 
@@ -468,6 +470,7 @@ public class MobileNetworkSettings extends PreferenceActivity
         mHandler = new MyHandler();
         mUm = (UserManager) getSystemService(Context.USER_SERVICE);
         mSubscriptionManager = SubscriptionManager.from(this);
+        mTelephonyManager = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
 
         if (mUm.hasUserRestriction(UserManager.DISALLOW_CONFIG_MOBILE_NETWORKS)) {
             mUnavailable = true;
@@ -833,6 +836,42 @@ public class MobileNetworkSettings extends PreferenceActivity
         if (ps != null) {
             ps.setEnabled(hasActiveSubscriptions);
         }
+        ps = findPreference(BUTTON_ENABLED_NETWORKS_KEY);
+        if (ps != null && mButtonEnabledNetworks.isEnabled()) {
+            /*
+             * TODO: This is a hackish way to handle the device hardware
+             * limitation (only one SIM card connected to a >2G network at once),
+             * the user should be informed of the limitation and still be
+             * offered to register their preference.
+             *
+             * Disable the button if all conditions are met:
+             * - there are two SIM cards;
+             * - the other SIM card is using a network >2G (so 3G or 4G);
+             * - the current SIM card is using a 2G network;
+             * - the current SIM card prefers 2G OR has no preference set.
+             *
+             * Any other combination should be considered inconsistent. If it
+             * happens, it is likely to be a special case such as during
+             * development, so let it be.
+             */
+
+            if (getNumberOfIccCards() > 1) {
+                final int otherSimNetworkMode = getOtherSimNetworkMode();
+                final int preferredNetworkMode = getPreferredNetworkModeForPhoneId();
+
+                if ((otherSimNetworkMode == Phone.NT_MODE_LTE_GSM_WCDMA
+                        || otherSimNetworkMode == Phone.NT_MODE_WCDMA_PREF)
+                        && settingsNetworkMode == Phone.NT_MODE_GSM_ONLY
+                        && (preferredNetworkMode == Phone.NT_MODE_GSM_ONLY
+                        || preferredNetworkMode == Phone.PREFERRED_NT_MODE)) {
+                    mButtonEnabledNetworks.setEnabled(false);
+
+                    if (DBG) log("updateBody: otherSimNwMode=" + otherSimNetworkMode
+                            + " settingsNwMode=" + settingsNetworkMode
+                            + " preferredNwMode=" + preferredNetworkMode);
+                }
+            }
+        }
     }
 
     @Override
@@ -1014,9 +1053,12 @@ public class MobileNetworkSettings extends PreferenceActivity
         return phoneNwMode;
     }
 
-    //Get preferred network mode based on subId
     private int getPreferredNetworkModeForSubId() {
-        final int subId = mPhone.getSubId();
+        return getPreferredNetworkModeForSubId(mPhone.getSubId(), preferredNetworkMode);
+    }
+
+    //Get preferred network mode based on subId
+    private int getPreferredNetworkModeForSubId(int subId, int preferredNetworkMode) {
         int phoneNwMode;
         int nwMode;
 
@@ -1027,6 +1069,17 @@ public class MobileNetworkSettings extends PreferenceActivity
         if (DBG) log("getPreferredNetworkModeForSubId: phoneNwMode = " + nwMode +
                 " subId = "+ subId);
         return nwMode;
+    }
+
+    private int getOtherSimNetworkMode() {
+        // TODO: We assume there are two SIM slots, so we are on slot 0 or 1
+        final Phone otherPhone = PhoneFactory.getPhone(1 - mPhone.getPhoneId());
+        if (otherPhone == null) {
+            // Oops
+            return Phone.PREFERRED_NT_MODE;
+        }
+
+        return getPreferredNetworkModeForSubId(otherPhone.getSubId(), Phone.PREFERRED_NT_MODE);
     }
 
     private class MyHandler extends Handler {
@@ -1456,5 +1509,20 @@ public class MobileNetworkSettings extends PreferenceActivity
             }
         }
         return false;
+    }
+
+    private int getNumberOfIccCards() {
+        final int phoneCount = mTelephonyManager.getPhoneCount();
+        int iccCards = 0;
+
+        for (int slotId = 0; slotId < phoneCount; slotId++) {
+            if (mTelephonyManager.hasIccCard(slotId)) {
+                iccCards++;
+            }
+        }
+        if (DBG) log("getNumberOfIccCards: phoneCount = " + phoneCount +
+                " iccCards = " + iccCards);
+
+        return iccCards;
     }
 }
