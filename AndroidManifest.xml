@@ -743,5 +743,7 @@
            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
        </activity>
 
+        <service android:name=".SpecialCarrierAppIntentService" />
+
     </application>
 </manifest>
