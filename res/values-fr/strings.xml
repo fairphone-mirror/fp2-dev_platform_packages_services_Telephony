@@ -551,4 +551,10 @@
     <string name="emergency_action_launch_hint" msgid="5841511849007540970">"Appuyer à nouveau pour ouvrir"</string>
     <string name="message_decode_error" msgid="3456481534066924855">"Une erreur s\'est produite lors du décodage du message."</string>
     <string name="callFailed_cdma_activation" msgid="2307989779233262164">"Votre service a été activé et les fonctionnalités d\'itinérance de votre téléphone ont été mises à jour via une carte SIM."</string>
+    <string name="special_carrier_app_disable">"Désactiver"</string>
+    <string name="special_carrier_app_enable">"Activer"</string>
+    <string name="special_carrier_app_generic_carrier_name">"Votre opérateur"</string>
+    <string name="special_carrier_app_for_uicc">"Application opérateur"</string>
+    <string name="special_carrier_app_summary">"%1$s vous propose une application."</string>
+    <string name="special_carrier_app_summary_extended">"%1$s vous propose une application. Voulez-vous l'activer ?"</string>
 </resources>
